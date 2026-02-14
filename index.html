@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Souharya🌷✨ 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background: linear-gradient(to bottom,#ffd6ec,#ffeef8);
+    overflow-x:hidden;
+    text-align:center;
+    font-family:'Great Vibes', cursive;
+}
+
+/* Floating petals */
+.petal{
+    position:fixed;
+    top:-20px;
+    font-size:20px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Envelope */
+.envelope{
+    width:280px;
+    height:180px;
+    margin:120px auto;
+    position:relative;
+    cursor:pointer;
+}
+
+.front{
+    width:100%;
+    height:100%;
+    background:#ffc6e8;
+    border-radius:20px;
+    position:absolute;
+    box-shadow:0 20px 50px rgba(0,0,0,0.2);
+    background-image:
+      radial-gradient(circle at 20% 30%, #ff9ad5 8%, transparent 9%),
+      radial-gradient(circle at 70% 60%, #ffb3e6 8%, transparent 9%),
+      radial-gradient(circle at 40% 80%, #ff8fd0 8%, transparent 9%);
+}
+
+.flap{
+    width:0;
+    height:0;
+    border-left:140px solid transparent;
+    border-right:140px solid transparent;
+    border-bottom:100px solid #ff9cd9;
+    position:absolute;
+    top:-100px;
+    left:0;
+    transition:1s;
+    transform-origin:top;
+}
+
+.envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+.flower{
+    position:absolute;
+    font-size:35px;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+/* Letter paper */
+.paper{
+    width:85%;
+    max-width:800px;
+    background:white;
+    margin:0 auto;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.2);
+    font-size:28px;
+    color:#ff1493;
+    line-height:1.6;
+    position:relative;
+    top:-50px;
+    transform:translateY(-300px);
+    opacity:0;
+    transition:1.5s ease;
+    display:none;
+}
+
+.paper.show{
+    transform:translateY(0);
+    opacity:1;
+}
+
+/* Polaroids */
+.photos{
+    margin-top:50px;
+    display:none;
+}
+
+.polaroid{
+    background:white;
+    padding:15px 15px 40px 15px;
+    display:inline-block;
+    margin:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+    border-radius:10px;
+    transform:rotate(-3deg);
+}
+
+.polaroid img{
+    width:250px;
+    border-radius:8px;
+}
+
+.caption{
+    font-size:20px;
+    color:#ff1493;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="envelope" onclick="openLetter()" id="env">
+    <div class="flap"></div>
+    <div class="front"></div>
+    <div class="flower">🌸</div>
+</div>
+
+<div class="paper" id="paper">
+Three years. Three beautiful, confusing, loud, emotional, unforgettable years. We have grown up together in ways we probably don’t even realise yet. We’ve fought over small things, misunderstood each other, taken space, come back, and somehow never truly left.
+
+There were days we annoyed each other endlessly. Days we didn’t agree. Days we stayed silent. But even on those days, there was something that kept us connected — something quiet but strong. We always found our way back. We always chose to stay.
+
+We’ve laughed at the most random things, shared secrets no one else knows, created inside jokes that don’t make sense to anyone else. We’ve supported each other during stressful moments, stood beside each other when things felt heavy, and celebrated even the smallest wins together.
+
+We might not always have a clear definition of what we are. Maybe it’s friendship. Maybe it’s something deeper. Maybe it’s just two people who refuse to let go of something meaningful. Whatever it is, it matters.
+
+Through all the fights, the distance, the closeness, the chaos — we stayed. And that means something.
+
+No matter what the future looks like, these three years will always remain soft, pink, and unforgettable in my heart.
+
+Happy Valentine’s Day 🤍
+</div>
+
+<div class="photos" id="photos">
+    <div class="polaroid">
+        <img src="photo1.jpeg">
+        <div class="caption"> “Cute but low-key charming.” 🌸</div>
+    </div>
+
+    <div class="polaroid" style="transform:rotate(3deg);">
+        <img src="photo2.jpeg">
+        <div class="caption">
+            “Soft smile, softer heart"✨</div>
+    </div>
+</div>
+
+<script>
+function openLetter(){
+    document.getElementById("env").classList.add("open");
+    document.getElementById("paper").style.display="block";
+    setTimeout(()=>{
+        document.getElementById("paper").classList.add("show");
+    },100);
+    document.getElementById("photos").style.display="block";
+    document.getElementById("bgMusic").play();
+}
+
+/* petals */
+for(let i=0;i<25;i++){
+    let petal=document.createElement("div");
+    petal.className="petal";
+    petal.innerHTML="🌸";
+    petal.style.left=Math.random()*100+"vw";
+    petal.style.animationDuration=5+Math.random()*5+"s";
+    document.body.appendChild(petal);
+}
+</script>
+
+</body>
+</html>
